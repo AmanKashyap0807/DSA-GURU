@@ -1,5 +1,6 @@
 from models import db, Problem, Revision, ExceptionDay
 from datetime import datetime, timedelta
+from sqlalchemy.sql.expression import func # Import for randomness
 
 def get_today_problems(user_id, date=None):
     today = datetime.strptime(date, "%Y-%m-%d") if date else datetime.today()
@@ -10,9 +11,12 @@ def get_today_problems(user_id, date=None):
     else:
         revision_limit = 10 if today.weekday() >= 5 else 3
         fresh_limit = 5
+    
+    # OPTIMIZATION: Add randomness to fresh problem selection
     fresh = Problem.query.filter(~Problem.id.in_(
         db.session.query(Revision.problem_id).filter_by(user_id=user_id)
-    )).limit(fresh_limit).all()
+    )).order_by(func.random()).limit(fresh_limit).all()
+    
     revisions = Revision.query.filter_by(user_id=user_id).filter(
         Revision.next_due <= today
     ).limit(revision_limit).all()

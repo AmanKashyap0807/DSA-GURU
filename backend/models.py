@@ -1,3 +1,4 @@
+import os
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -30,7 +31,21 @@ class ExceptionDay(db.Model):
     revision_limit = db.Column(db.Integer, default=3)
 
 def init_db(app):
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db/database.db'
+    # Ensure the db directory exists for local SQLite
+    os.makedirs(os.path.join(app.root_path, 'db'), exist_ok=True)
+    
+    # Use production PostgreSQL URI if available, otherwise fall back to local SQLite
+    default_sqlite_uri = 'sqlite:///' + os.path.join(app.root_path, 'db/database.db')
+    database_uri = os.getenv('DATABASE_URL', default_sqlite_uri)
+    
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_uri
+    
     db.init_app(app)
     with app.app_context():
         db.create_all()
+        # FIX: Create a default user if one doesn't exist.
+        if not User.query.get(1):
+            print("Creating default user...")
+            default_user = User(id=1)
+            db.session.add(default_user)
+            db.session.commit()

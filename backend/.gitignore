@@ -1,0 +1,9 @@
+# Environment variables
+.env
+
+# Local database
+db/
+
+# Python cache
+__pycache__/
+*.pyc
