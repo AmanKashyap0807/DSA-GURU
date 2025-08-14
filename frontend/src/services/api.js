@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+// Use the correct public backend URL
+const API_URL = 'https://miniature-space-parakeet-97475q55q5vfx79w-5000.app.github.dev/api';
 
 export const getDailyTasks = () => axios.get(`${API_URL}/daily-tasks`);
 export const getCompanyProgress = () => axios.get(`${API_URL}/company-progress`);
@@ -14,3 +15,5 @@ export const addNote = (problemId, note) =>
   axios.post(`${API_URL}/note`, { problem_id: problemId, user_id: 1, note });
 export const addException = (data) =>
   axios.post(`${API_URL}/add-exception`, data);
+export const syncGitHub = () => axios.post(`${API_URL}/sync-github`);
+export const getCompanyProblems = (companyName) => axios.get(`${API_URL}/company/${companyName}/problems`);
