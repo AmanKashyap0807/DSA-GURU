@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Use the correct public backend URL
-const API_URL = 'https://miniature-space-parakeet-97475q55q5vfx79w-5000.app.github.dev/api';
+const API_URL = 'https://codeflow-backend-xyz.a.run.app/api'; // Replace with your Cloud Run URL
 
 export const getDailyTasks = () => axios.get(`${API_URL}/daily-tasks`);
 export const getCompanyProgress = () => axios.get(`${API_URL}/company-progress`);
