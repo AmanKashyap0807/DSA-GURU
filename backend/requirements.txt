@@ -1,0 +1,11 @@
+# DSA-GURU
+
+## Requirements
+
+- `flask`: A micro web framework for Python.
+- `flask-sqlalchemy`: Adds SQLAlchemy support to Flask applications.
+- `flask-cors`: A Flask extension for handling Cross-Origin Resource Sharing (CORS).
+- `python-dotenv`: Reads key-value pairs from a `.env` file and adds them to the environment variable `os.environ`.
+- `pygithub`: A Python client for the GitHub API.
+- `apscheduler`: A light but powerful in-process task scheduler.
+- `psycopg2-binary`: PostgreSQL database adapter for Python.
