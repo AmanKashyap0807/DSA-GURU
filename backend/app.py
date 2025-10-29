@@ -90,16 +90,21 @@ def api_streak():
     start_date = today - timedelta(days=29)
 
     # OPTIMIZED: Get all solved dates in one query
-    first_solved_dates = db.session.query(cast(Problem.first_solved, Date)).join(Revision).filter(
+    first_solved_dates = db.session.query(Problem.first_solved).join(Revision).filter(
         Revision.user_id == user_id, Problem.first_solved >= start_date
     ).distinct().all()
-    
-    last_revised_dates = db.session.query(cast(Problem.last_revised, Date)).join(Revision).filter(
+
+    last_revised_dates = db.session.query(Problem.last_revised).join(Revision).filter(
         Revision.user_id == user_id, Problem.last_revised >= start_date
     ).distinct().all()
 
-    solved_dates = {d[0] for d in first_solved_dates if d[0]}
-    solved_dates.update({d[0] for d in last_revised_dates if d[0]})
+    solved_dates = set()
+    for d in first_solved_dates + last_revised_dates:
+        if d[0]:
+            if isinstance(d[0], str):
+                solved_dates.add(datetime.fromisoformat(d[0]).date())
+            else:
+                solved_dates.add(d[0].date() if hasattr(d[0], 'date') else d[0])
 
     streak = []
     for i in range(30):

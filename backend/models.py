@@ -38,6 +38,10 @@ def init_db(app):
     default_sqlite_uri = 'sqlite:///' + os.path.join(app.root_path, 'db/database.db')
     database_uri = os.getenv('DATABASE_URL', default_sqlite_uri)
     
+    # Heroku/Azure use "postgres://", but SQLAlchemy needs "postgresql://"
+    if database_uri.startswith("postgres://"):
+        database_uri = database_uri.replace("postgres://", "postgresql://", 1)
+
     app.config['SQLALCHEMY_DATABASE_URI'] = database_uri
     
     db.init_app(app)
